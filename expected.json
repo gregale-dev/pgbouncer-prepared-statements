@@ -1,0 +1,10 @@
+{
+  "node-postgres": {"default": {"off": "pass", "on": "pass"}, "named": {"off": "fail", "on": "pass"}},
+  "postgres-js":   {"default": {"off": "pass", "on": "pass"}, "transaction": {"off": "fail", "on": "pass"}, "fixed-transaction": {"off": "pass", "on": "pass"}},
+  "psycopg":       {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "asyncpg":       {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "pgx":           {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "pgjdbc":        {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "npgsql":        {"default": {"off": "pass", "on": "pass"}, "auto-prepare": {"off": "fail", "on": "pass"}},
+  "activerecord":  {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}}
+}

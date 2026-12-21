@@ -1,0 +1,47 @@
+name: matrix
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly: catch driver releases that change defaults
+  workflow_dispatch:
+
+jobs:
+  driver:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [node-postgres, postgres-js, psycopg, asyncpg, pgx, pgjdbc, npgsql, activerecord]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Postgres 17 and the latest PgBouncer (PGDG)
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q postgresql-17 pgbouncer
+          sudo systemctl stop postgresql pgbouncer || true
+          pgbouncer --version
+          echo "PG_BIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        if: matrix.driver == 'node-postgres' || matrix.driver == 'postgres-js'
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        if: matrix.driver == 'psycopg' || matrix.driver == 'asyncpg'
+        with: { python-version: "3.13" }
+      - uses: actions/setup-go@v5
+        if: matrix.driver == 'pgx'
+        with: { go-version: stable, cache-dependency-path: drivers/pgx/go.sum }
+      - uses: actions/setup-java@v4
+        if: matrix.driver == 'pgjdbc'
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/setup-dotnet@v4
+        if: matrix.driver == 'npgsql'
+        with: { dotnet-version: 9.0.x }
+      - uses: ruby/setup-ruby@v1
+        if: matrix.driver == 'activerecord'
+        with: { ruby-version: "3.4", working-directory: drivers/activerecord }
+      - run: harness/setup.sh ${{ matrix.driver }}
+      - name: Run the matrix (fails if any result differs from expected.json)
+        shell: bash # -o pipefail, so tee keeps the exit code
+        run: harness/run.sh ${{ matrix.driver }} | tee -a "$GITHUB_STEP_SUMMARY"
