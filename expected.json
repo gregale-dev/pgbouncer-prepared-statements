@@ -6,5 +6,10 @@
   "pgx":           {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
   "pgjdbc":        {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
   "npgsql":        {"default": {"off": "pass", "on": "pass"}, "auto-prepare": {"off": "fail", "on": "pass"}},
-  "activerecord":  {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}}
+  "activerecord":  {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "prisma":        {"default": {"off": "pass", "on": "pass"}, "named": {"off": "fail", "on": "pass"}},
+  "prisma-6":      {"default": {"off": "fail", "on": "pass"}, "fixed": {"off": "pass", "on": "pass"}},
+  "drizzle":       {"default": {"off": "pass", "on": "pass"}, "named": {"off": "fail", "on": "pass"}, "postgres-js": {"off": "pass", "on": "pass"}, "postgres-js-prepared": {"off": "fail", "on": "pass"}, "postgres-js-fixed": {"off": "pass", "on": "pass"}},
+  "sqlalchemy":    {"psycopg": {"off": "fail", "on": "pass"}, "psycopg-fixed": {"off": "pass", "on": "pass"}, "asyncpg": {"off": "fail", "on": "pass"}, "asyncpg-fixed": {"off": "pass", "on": "pass"}},
+  "django":        {"default": {"off": "pass", "on": "pass"}, "prepared": {"off": "fail", "on": "pass"}, "iterator": {"off": "fail", "on": "fail"}, "iterator-fixed": {"off": "pass", "on": "pass"}}
 }

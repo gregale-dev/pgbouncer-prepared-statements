@@ -1,0 +1,2 @@
+{ "name": "repro-prisma-6", "private": true, "type": "module",
+  "dependencies": { "@prisma/client": "^6.19.0", "prisma": "^6.19.0" } }
