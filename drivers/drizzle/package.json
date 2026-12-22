@@ -1,0 +1,2 @@
+{ "name": "repro-drizzle", "private": true, "type": "module",
+  "dependencies": { "drizzle-orm": "^0.45.4", "pg": "^8.16.0", "postgres": "^3.4.7" } }

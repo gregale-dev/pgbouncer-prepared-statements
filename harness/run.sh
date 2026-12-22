@@ -64,7 +64,7 @@ drivers=("$@")
 [ ${#drivers[@]} -eq 0 ] && drivers=($(jq -r "keys[]" "$ROOT/expected.json"))
 
 fail=0
-printf '%-14s %-18s %-5s %-8s %-8s %s\n' DRIVER MODE PREP EXPECTED RESULT DETAIL
+printf '%-14s %-21s %-5s %-8s %-8s %s\n' DRIVER MODE PREP EXPECTED RESULT DETAIL
 for d in "${drivers[@]}"; do
   for mode in $(jq -r --arg d "$d" '.[$d] | keys[]' "$ROOT/expected.json"); do
     for prep in off on; do
@@ -77,7 +77,7 @@ for d in "${drivers[@]}"; do
       elif [ "$errors" = 0 ]; then got=pass; detail="$(jq -r '"\(.ok) queries ok"' <<<"$out")"
       else got=fail; detail="$(jq -r '"\(.errors) errors: \(.first_error)"' <<<"$out")"; fi
       mark=""; [ "$got" != "$want" ] && { mark="  <-- MISMATCH"; fail=1; }
-      printf '%-14s %-18s %-5s %-8s %-8s %s%s\n' "$d" "$mode" "$prep" "$want" "$got" "${detail:0:90}" "$mark"
+      printf '%-14s %-21s %-5s %-8s %-8s %s%s\n' "$d" "$mode" "$prep" "$want" "$got" "${detail:0:90}" "$mark"
     done
   done
 done

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        driver: [node-postgres, postgres-js, psycopg, asyncpg, pgx, pgjdbc, npgsql, activerecord]
+        driver: [node-postgres, postgres-js, psycopg, asyncpg, pgx, pgjdbc, npgsql, activerecord, prisma, prisma-6, drizzle, sqlalchemy, django]
     steps:
       - uses: actions/checkout@v4
       - name: Install Postgres 17 and the latest PgBouncer (PGDG)
@@ -24,10 +24,10 @@ jobs:
           pgbouncer --version
           echo "PG_BIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
-        if: matrix.driver == 'node-postgres' || matrix.driver == 'postgres-js'
+        if: contains(fromJSON('["node-postgres", "postgres-js", "prisma", "prisma-6", "drizzle"]'), matrix.driver)
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
-        if: matrix.driver == 'psycopg' || matrix.driver == 'asyncpg'
+        if: contains(fromJSON('["psycopg", "asyncpg", "sqlalchemy", "django"]'), matrix.driver)
         with: { python-version: "3.13" }
       - uses: actions/setup-go@v5
         if: matrix.driver == 'pgx'
