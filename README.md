@@ -54,11 +54,15 @@ Three things that surprised us:
 
 PgBouncer 1.21+ tracks protocol-level prepared statements itself when `max_prepared_statements` is above 0, and since **1.24 the default is 200**. Every driver and ORM here passes in that configuration, defaults included, except Django's `.iterator()` (see the `on` rows below). If you run an older PgBouncer, or a managed pooler where you can't change the setting, use the driver fix.
 
+**Run PgBouncer 1.26.2 or later, whichever fix you choose.** Before 1.26.2, a client with one valid login could run SQL as another user in transaction mode ([CVE-2026-145683](https://www.pgbouncer.org/changelog.html)), whatever `max_prepared_statements` is. The same release fixes CVE-2026-145681, a double free in prepared statement support. Check yours with `SHOW VERSION;` in the admin console.
+
 The two settings don't conflict: the driver fixes also pass with `max_prepared_statements=200`. They cost an extra round trip or a re-plan per query, so turn them on only where the pooler can't track statements.
 
 ## Why it happens
 
 In transaction mode, PgBouncer hands your client a different Postgres connection for each transaction. A prepared statement lives on one Postgres connection. So the driver prepares `S_1` on server connection A, and its next transaction lands on server connection B, where `S_1` does not exist. Or another client then lands on A and tries to prepare its own `S_1`, which already exists. With `max_prepared_statements > 0`, PgBouncer tracks each client's statements and prepares them on whichever server connection the client gets.
+
+For a longer explanation, including what still breaks with the setting on, read [prepared statement already exists: PgBouncer and Prisma fix](https://gregale.dev/articles/prepared-statement-already-exists).
 
 ## Results
 
